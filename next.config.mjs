@@ -27,6 +27,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/work/film-animation/toast",
+        destination: "/work/film-animation/stop-motion",
+        permanent: true,
+      },
+      {
         source: "/work/websites/hammathyme",
         destination: "/work/websites/hammer",
         permanent: true,

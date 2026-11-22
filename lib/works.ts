@@ -58,7 +58,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     year: "2026",
     client: "selected",
     summary:
-      "narrative film and animation made with ai: the Equinox spot with Angry Gods, the gunfight, an Aesop fable drawn in code, and toast, a claymation short.",
+      "narrative film and animation made with ai: the Equinox spot with Angry Gods, the gunfight, an Aesop fable drawn in code, and eight stop-motion shorts in clay, paper, tin, felt, cardboard, wood, crochet and fabric.",
     tint: "var(--bloodlust)",
     hero: { main: "film", italic: "+ animation" },
     pieces: [
@@ -91,11 +91,11 @@ export const CASE_STUDIES: CaseStudy[] = [
         tint: "#575F68",
       },
       {
-        slug: "toast",
-        title: "toast",
+        slug: "stop-motion",
+        title: "stop motion",
         year: "2026",
         blurb:
-          "a 20-second claymation short: a hungry clay mouse sniffs the toaster just as the toast pops, and ends up wearing breakfast as a hat.",
+          "eight 20-second stop-motion shorts, one per material: clay, papercraft, tin, felt, cardboard, wood, crochet and fabric, from generated sheets timed on twos in code.",
         status: "live",
         tint: "#853D06",
       },
@@ -490,7 +490,7 @@ const DETAIL_READY_KEYS = new Set([
   "film-animation/equinox",
   "film-animation/the-gunfight",
   "film-animation/code-animation",
-  "film-animation/toast",
+  "film-animation/stop-motion",
   "websites/hammer",
   "websites/kira",
   "websites/agentify",

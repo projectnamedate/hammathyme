@@ -47,7 +47,7 @@ const SPECIMENS: Record<string, () => ReactElement> = {
   "film-animation/equinox": EquinoxCampaign,
   "film-animation/the-gunfight": TheGunfight,
   "film-animation/code-animation": CodeAnimation,
-  "film-animation/toast": Toast,
+  "film-animation/stop-motion": Toast,
   "websites/hammer": HammerSite,
   "websites/kira": KiraSite,
   "websites/agentify": AgentifySite,
@@ -727,7 +727,7 @@ function Toast() {
         <circle cx="32" cy="43.5" r="0.9" fill="#E8A0A8" />
         <path d="M 27 48 L 32 51 L 37 48" fill="none" stroke="#3B8FD0" strokeWidth="1.6" />
       </FilmFrame>
-      <MonoLabel y={136} fill="#F4E2C0">TOAST</MonoLabel>
+      <MonoLabel y={136} fill="#F4E2C0">STOP MOTION</MonoLabel>
     </Plate>
   );
 }

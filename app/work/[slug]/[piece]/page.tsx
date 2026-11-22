@@ -171,7 +171,7 @@ function renderPieceDetail(category: CaseStudy, piece: Piece, transitionName: st
   if (key === "film-animation/equinox") return <EquinoxCampaignDetail transitionName={transitionName} />;
   if (key === "film-animation/the-gunfight") return <TheGunfightDetail transitionName={transitionName} />;
   if (key === "film-animation/code-animation") return <CodeAnimationDetail transitionName={transitionName} />;
-  if (key === "film-animation/toast") return <ToastDetail transitionName={transitionName} />;
+  if (key === "film-animation/stop-motion") return <StopMotionDetail transitionName={transitionName} />;
   if (category.slug === "websites") {
     return <WebsiteDetail piece={piece} transitionName={transitionName} />;
   }
@@ -1048,22 +1048,69 @@ function TheGunfightDetail({ transitionName }: { transitionName: string }) {
   );
 }
 
-function ToastDetail({ transitionName }: { transitionName: string }) {
+const STOP_MOTION_DIR = "/work/film-animation/stop-motion";
+
+const STOP_MOTION_FILMS = [
+  {
+    slug: "moonpuff",
+    title: "moonpuff",
+    material: "papercraft",
+    line: "a paper rabbit blows a cloud over the too-bright moon, then sleeps in her ears.",
+  },
+  {
+    slug: "goldegg",
+    title: "gold egg",
+    material: "tin toy",
+    line: "a tin hen runs down mid-peck until her chick winds her back up.",
+  },
+  {
+    slug: "snowtail",
+    title: "snowtail",
+    material: "needle felt",
+    line: "a fox kit under a snowy fir uses her tail as a blanket. the fir has other ideas.",
+  },
+  {
+    slug: "liftoff",
+    title: "liftoff",
+    material: "cardboard",
+    line: "an astronaut launches his box rocket without getting in it. it comes back for him.",
+  },
+  {
+    slug: "lookout",
+    title: "lookout",
+    material: "wood",
+    line: "a peg puppet turns the lamp up and meets the crocodile behind him.",
+  },
+  {
+    slug: "bubblejet",
+    title: "bubblejet",
+    material: "crochet",
+    line: "a bubble-blowing duel at high noon on the reef, octopus against champion clam.",
+  },
+  {
+    slug: "neck-and-neck",
+    title: "neck and neck",
+    material: "fabric",
+    line: "a sheep takes the stitched shortcut across the farm and ties with the goose.",
+  },
+];
+
+function StopMotionDetail({ transitionName }: { transitionName: string }) {
   const frameStyle: CSSProperties = { viewTransitionName: transitionName };
   return (
     <section className="mx-auto max-w-[1320px]">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-x-8">
         <aside className="md:col-span-3">
           <p className="font-display text-[clamp(18px,1.5vw,24px)] font-light lowercase leading-[1.4] tracking-normal text-[var(--ink-1)]">
-            A hungry clay mouse leans in to sniff the toaster just as the toast pops. Breakfast
-            comes down as a hat.
+            Eight stop-motion shorts, one per material. In toast, a hungry clay mouse sniffs the
+            toaster just as the toast pops, and breakfast comes down as a hat.
           </p>
           <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-[var(--ink-4)] pt-4">
             {[
+              ["directed by", "hammer"],
+              ["materials", "clay · paper · tin · felt · cardboard · wood · crochet · fabric"],
               ["stills", "gpt image 2.6 puppet, set and action sheets"],
-              ["animation", "stop-motion timed in code"],
-              ["sound", "score and foley"],
-              ["format", "20s · 1920x1080 · 24fps on twos · h264/aac"],
+              ["format", "8 x 20s · 1920x1080 · 24fps on twos · h264/aac"],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--cinnamon)]">
@@ -1082,27 +1129,60 @@ function ToastDetail({ transitionName }: { transitionName: string }) {
         >
           <video
             aria-label="Toast, a claymation short film"
-            className="block aspect-[16/9] w-full bg-[var(--ink-deepest)]"
+            className="block aspect-video w-full bg-[var(--ink-deepest)]"
             controls
             playsInline
             preload="metadata"
-            poster="/work/film-animation/toast/toast-poster.jpg"
+            poster={`${STOP_MOTION_DIR}/toast-poster.jpg`}
           >
-            <source src="/work/film-animation/toast/toast-web.mp4" type="video/mp4" />
+            <source src={`${STOP_MOTION_DIR}/toast.mp4`} type="video/mp4" />
           </video>
         </div>
       </div>
 
+      <ul className="mt-10 grid grid-cols-1 gap-6 border-t border-[var(--ink-4)] pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {STOP_MOTION_FILMS.map((film) => (
+          <li key={film.slug}>
+            <div className="border border-[var(--ink-4)] bg-[var(--cream-1)] p-1.5">
+              <video
+                aria-label={`${film.title}, a ${film.material} stop-motion short`}
+                className="block aspect-video w-full bg-[var(--ink-deepest)]"
+                controls
+                playsInline
+                preload="none"
+                poster={`${STOP_MOTION_DIR}/${film.slug}-poster.jpg`}
+              >
+                <source src={`${STOP_MOTION_DIR}/${film.slug}.mp4`} type="video/mp4" />
+              </video>
+            </div>
+            <div className="mt-3 flex items-baseline justify-between gap-4">
+              <p className="font-display text-[clamp(16px,1.3vw,20px)] font-light lowercase leading-tight text-[var(--ink-0)]">
+                {film.title}
+              </p>
+              <p className="shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ink-3)]">
+                20s
+              </p>
+            </div>
+            <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--cinnamon)]">
+              {film.material}
+            </p>
+            <p className="mt-2 font-display text-[16px] font-light lowercase leading-snug text-[var(--ink-2)]">
+              {film.line}
+            </p>
+          </li>
+        ))}
+      </ul>
+
       <div className="mt-10 grid grid-cols-1 gap-6 border-y border-[var(--ink-4)] py-5 md:grid-cols-12 md:gap-x-8">
         <p className="font-display text-[clamp(18px,1.5vw,24px)] font-light lowercase leading-[1.4] tracking-normal text-[var(--ink-1)] md:col-span-7">
-          every frame comes from generated clay sheets, cut into cells and timed on twos in code,
-          with no video model.
+          every frame comes from generated material sheets, cut into cells and timed on twos in
+          code, with no video model.
         </p>
         <p className="font-mono text-[10px] uppercase leading-[1.65] tracking-[0.14em] text-[var(--ink-2)] md:col-span-5">
           made by hammer with the{" "}
           <TrackedLink
             event="outbound_click"
-            data={{ piece: "toast", target: "lemo-animi" }}
+            data={{ piece: "stop-motion", target: "lemo-animi" }}
             href="https://github.com/lemomo-ai/lemo-animi"
             target="_blank"
             rel="noreferrer"
@@ -1115,7 +1195,7 @@ function ToastDetail({ transitionName }: { transitionName: string }) {
           ·{" "}
           <TrackedLink
             event="outbound_click"
-            data={{ piece: "toast", target: "cc-by-nc-4.0" }}
+            data={{ piece: "stop-motion", target: "cc-by-nc-4.0" }}
             href="https://creativecommons.org/licenses/by-nc/4.0/"
             target="_blank"
             rel="noreferrer"

@@ -484,18 +484,17 @@ export function buildVideoObjectJsonLd(category: CaseStudy, piece: Piece): JsonL
     };
   }
 
-  if (category.slug === "film-animation" && piece.slug === "toast") {
+  if (category.slug === "film-animation" && piece.slug === "stop-motion") {
     return {
       "@type": "VideoObject",
       "@id": `${pageUrl}#video`,
       name: "Toast, a claymation short",
       description:
-        piece.blurb ??
-        "A 20-second claymation short made from generated clay sheets moved frame by frame in code.",
-      thumbnailUrl: [getCanonicalUrl("/work/film-animation/toast/toast-poster.jpg")],
+        "A 20-second claymation short: a hungry clay mouse sniffs the toaster just as the toast pops, and ends up wearing breakfast as a hat. The first of eight stop-motion shorts made from generated sheets timed on twos in code.",
+      thumbnailUrl: [getCanonicalUrl("/work/film-animation/stop-motion/toast-poster.jpg")],
       uploadDate: "2026-11-21T00:00:00-08:00",
       duration: "PT20S",
-      contentUrl: getCanonicalUrl("/work/film-animation/toast/toast-web.mp4"),
+      contentUrl: getCanonicalUrl("/work/film-animation/stop-motion/toast.mp4"),
       embedUrl: pageUrl,
       creator: { "@id": PERSON_ID },
       publisher: { "@id": PERSON_ID },
