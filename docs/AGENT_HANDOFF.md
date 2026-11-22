@@ -104,8 +104,7 @@
   blender look-dev moved last on vfx + cgi, ICM teaser moved first on motion
   graphics. 22 detail routes.
 - Open: a new Blender piece to replace the look-dev pipeline (backlog row 18);
-  the unused Vercel env vars `HAMMER_OPENROUTER_API_KEY`,
-  `HAMMER_KIRA_WEB_CHAT_API_KEY`, `HAMMER_KIRA_LORA_URL`,
+  the unused Vercel env vars `HAMMER_KIRA_WEB_CHAT_API_KEY`, `HAMMER_KIRA_LORA_URL`,
   `HAMMER_KIRA_CHAT_MODEL` and `HAMMER_STORYBOARD_MODEL` can be deleted
   (Jeff's call).
 
