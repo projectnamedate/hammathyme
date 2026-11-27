@@ -1292,6 +1292,7 @@ const CODE_ANIMATION_FILMS = [
   { slug: "shader-worlds", title: "shader worlds", lane: "fframes · gpu shaders", length: "16s loop" },
   { slug: "one-line", title: "one line", lane: "fframes · a single ink line", length: "16s loop" },
   { slug: "lantern-night", title: "lantern night", lane: "three.js + paint pass", length: "12s" },
+  { slug: "harbour", title: "harbour", lane: "ink line · svg + typescript", length: "20s" },
 ];
 
 function CodeAnimationDetail({ transitionName }: { transitionName: string }) {
@@ -1301,13 +1302,13 @@ function CodeAnimationDetail({ transitionName }: { transitionName: string }) {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-x-8">
         <aside className="md:col-span-3">
           <p className="font-display text-[clamp(18px,1.5vw,24px)] font-light lowercase leading-[1.4] tracking-normal text-[var(--ink-1)]">
-            The North Wind and the Sun, an Aesop fable drawn entirely in code, with seven shorts
+            The North Wind and the Sun, an Aesop fable drawn entirely in code, with eight shorts
             below. Every frame is a function of time, rendered headless and checked before it ships.
           </p>
           <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-[var(--ink-4)] pt-4">
             {[
               ["directed by", "hammer"],
-              ["lanes", "p5.brush · gpu painter · fframes · three.js"],
+              ["lanes", "p5.brush · gpu painter · fframes · three.js · svg ink line"],
               ["sound", "eleven v4 voices · suno score · foley in code"],
               ["format", "82s · 1920x1080 · 24fps · h264/aac"],
             ].map(([label, value]) => (
@@ -1368,6 +1369,21 @@ function CodeAnimationDetail({ transitionName }: { transitionName: string }) {
           </li>
         ))}
       </ul>
+      <p className="mt-8 border-t border-[var(--ink-4)] pt-5 font-mono text-[10px] uppercase leading-[1.65] tracking-[0.14em] text-[var(--ink-2)]">
+        harbour made by hammer with the{" "}
+        <TrackedLink
+          event="outbound_click"
+          data={{ piece: "code-animation", target: "line-art-animation" }}
+          href="https://github.com/JDhruv14/line-art-animation"
+          target="_blank"
+          rel="noreferrer"
+          className="underline decoration-[var(--ink-3)] underline-offset-4 hover:text-[var(--cinnamon)]"
+          data-cursor="link"
+          data-cursor-label="open"
+        >
+          line-art-animation skill by JDhruv14
+        </TrackedLink>
+      </p>
     </section>
   );
 }

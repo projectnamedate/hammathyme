@@ -86,7 +86,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         title: "code animation",
         year: "2026",
         blurb:
-          "the north wind and the sun, an aesop fable drawn entirely in code, plus seven shorts: a linocut, painted 2d, a gpu painter, fframes, and three.js with a paint pass.",
+          "the north wind and the sun, an aesop fable drawn entirely in code, plus eight shorts: a linocut, painted 2d, a gpu painter, fframes, three.js with a paint pass, and an ink-line harbour.",
         status: "live",
         tint: "#575F68",
       },
