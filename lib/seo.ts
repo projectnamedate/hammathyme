@@ -501,6 +501,23 @@ export function buildVideoObjectJsonLd(category: CaseStudy, piece: Piece): JsonL
     };
   }
 
+  if (category.slug === "film-animation" && piece.slug === "miniature") {
+    return {
+      "@type": "VideoObject",
+      "@id": `${pageUrl}#video`,
+      name: "Miniature, a perspective-illusion loop",
+      description:
+        "A 10-second loop drawn in three.js. A New York block seen as one flat telephoto elevation opens into depth, then the camera pulls out to show an HO-scale model railway town on a desk: the rooftop water tower is a mug and the spires are pencil stubs.",
+      thumbnailUrl: [getCanonicalUrl("/work/film-animation/miniature/miniature-poster.jpg")],
+      uploadDate: "2026-11-27T00:00:00-08:00",
+      duration: "PT10S",
+      contentUrl: getCanonicalUrl("/work/film-animation/miniature/miniature.mp4"),
+      embedUrl: pageUrl,
+      creator: { "@id": PERSON_ID },
+      publisher: { "@id": PERSON_ID },
+    };
+  }
+
   if (category.slug !== "motion-graphics") return null;
 
   if (piece.slug === "internet-capital-markets") {

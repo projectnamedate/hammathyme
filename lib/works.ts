@@ -58,7 +58,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     year: "2026",
     client: "selected",
     summary:
-      "narrative film and animation made with ai: the Equinox spot with Angry Gods, the gunfight, an Aesop fable drawn in code, and eight stop-motion shorts in clay, paper, tin, felt, cardboard, wood, crochet and fabric.",
+      "narrative film and animation made with ai: the Equinox spot with Angry Gods, the gunfight, an Aesop fable drawn in code, eight stop-motion shorts in clay, paper, tin, felt, cardboard, wood, crochet and fabric, and a miniature new york block on a desk.",
     tint: "var(--bloodlust)",
     hero: { main: "film", italic: "+ animation" },
     pieces: [
@@ -98,6 +98,15 @@ export const CASE_STUDIES: CaseStudy[] = [
           "eight 20-second stop-motion shorts, one per material: clay, papercraft, tin, felt, cardboard, wood, crochet and fabric, from generated sheets timed on twos in code.",
         status: "live",
         tint: "#853D06",
+      },
+      {
+        slug: "miniature",
+        title: "miniature",
+        year: "2026",
+        blurb:
+          "a new york block drawn as one flat elevation, until the camera pulls out and it's a model on a desk. the water tower on the roof is a mug.",
+        status: "live",
+        tint: "#8F6D4C",
       },
     ],
   },
@@ -491,6 +500,7 @@ const DETAIL_READY_KEYS = new Set([
   "film-animation/the-gunfight",
   "film-animation/code-animation",
   "film-animation/stop-motion",
+  "film-animation/miniature",
   "websites/hammer",
   "websites/kira",
   "websites/agentify",

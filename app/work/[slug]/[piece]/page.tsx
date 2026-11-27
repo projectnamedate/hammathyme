@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
+import { MiniatureLoop } from "@/components/MiniatureLoop";
 import { TrackedLink } from "@/components/TrackedLink";
 import { ViewLink } from "@/components/ViewLink";
 import { PipelineVisualizer } from "@/components/PipelineVisualizer";
@@ -172,6 +173,7 @@ function renderPieceDetail(category: CaseStudy, piece: Piece, transitionName: st
   if (key === "film-animation/the-gunfight") return <TheGunfightDetail transitionName={transitionName} />;
   if (key === "film-animation/code-animation") return <CodeAnimationDetail transitionName={transitionName} />;
   if (key === "film-animation/stop-motion") return <StopMotionDetail transitionName={transitionName} />;
+  if (key === "film-animation/miniature") return <MiniatureDetail transitionName={transitionName} />;
   if (category.slug === "websites") {
     return <WebsiteDetail piece={piece} transitionName={transitionName} />;
   }
@@ -1204,6 +1206,75 @@ function StopMotionDetail({ transitionName }: { transitionName: string }) {
             data-cursor-label="open"
           >
             cc by-nc 4.0
+          </TrackedLink>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+const MINIATURE_DIR = "/work/film-animation/miniature";
+
+function MiniatureDetail({ transitionName }: { transitionName: string }) {
+  const frameStyle: CSSProperties = { viewTransitionName: transitionName };
+  return (
+    <section className="mx-auto max-w-[1320px]">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-x-8">
+        <aside className="md:col-span-3">
+          <p className="font-display text-[clamp(18px,1.5vw,24px)] font-light lowercase leading-[1.4] tracking-normal text-[var(--ink-1)]">
+            A New York block, drawn as one flat elevation. The camera opens it into depth and swings
+            round the corners, then pulls right out: it&apos;s a model railway town on a desk. The water
+            tower is a mug, the spires are pencil stubs, and the crane is the desk lamp.
+          </p>
+          <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-[var(--ink-4)] pt-4">
+            {[
+              ["directed by", "hammer"],
+              ["built with", "three.js · a line-art shader"],
+              ["scale", "ho · 1:87"],
+              ["format", "10s loop · 1920x1080 · 30fps"],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--cinnamon)]">
+                  {label}
+                </dt>
+                <dd className="mt-2 font-mono text-[10px] uppercase leading-[1.65] tracking-[0.14em] text-[var(--ink-2)]">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+        <div
+          className="relative overflow-hidden border border-[var(--ink-3)] bg-[var(--cream-1)] p-2 shadow-[0_24px_80px_rgba(31,7,7,0.08)] md:col-span-9 md:p-4"
+          style={frameStyle}
+        >
+          <MiniatureLoop
+            label="A flat drawing of a New York block opens into depth, then the camera pulls out to show a model town on a desk, and pushes back in."
+            className="block aspect-video w-full bg-[var(--ink-deepest)]"
+            src={`${MINIATURE_DIR}/miniature.mp4`}
+            poster={`${MINIATURE_DIR}/miniature-poster.jpg`}
+          />
+        </div>
+      </div>
+
+      <div className="mt-10 grid grid-cols-1 gap-6 border-y border-[var(--ink-4)] py-5 md:grid-cols-12 md:gap-x-8">
+        <p className="font-display text-[clamp(18px,1.5vw,24px)] font-light lowercase leading-[1.4] tracking-normal text-[var(--ink-1)] md:col-span-7">
+          one camera that never tilts. a long lens flattens the street, dolly zooms open it, and the
+          desk props only line up with the roofline from the flat view.
+        </p>
+        <p className="font-mono text-[10px] uppercase leading-[1.65] tracking-[0.14em] text-[var(--ink-2)] md:col-span-5">
+          made by hammer with the{" "}
+          <TrackedLink
+            event="outbound_click"
+            data={{ piece: "miniature", target: "perspective-illusion" }}
+            href="https://github.com/dotslashsimran/simcraft"
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-[var(--ink-3)] underline-offset-4 hover:text-[var(--cinnamon)]"
+            data-cursor="link"
+            data-cursor-label="open"
+          >
+            perspective-illusion skill by dotslashsimran
           </TrackedLink>
         </p>
       </div>

@@ -48,6 +48,7 @@ const SPECIMENS: Record<string, () => ReactElement> = {
   "film-animation/the-gunfight": TheGunfight,
   "film-animation/code-animation": CodeAnimation,
   "film-animation/stop-motion": Toast,
+  "film-animation/miniature": MiniatureDesk,
   "websites/hammer": HammerSite,
   "websites/kira": KiraSite,
   "websites/agentify": AgentifySite,
@@ -728,6 +729,29 @@ function Toast() {
         <path d="M 27 48 L 32 51 L 37 48" fill="none" stroke="#3B8FD0" strokeWidth="1.6" />
       </FilmFrame>
       <MonoLabel y={136} fill="#F4E2C0">STOP MOTION</MonoLabel>
+    </Plate>
+  );
+}
+
+function MiniatureDesk() {
+  // the flat view: a brick row whose rooftop tank is a stave mug, pencil-tip spires and a ruler slab on the skyline
+  return (
+    <Plate bg="#6B4C36" frame="#B98A5C">
+      <FilmFrame bg="#EFE6D2" edge="#8F6D4C" holes="#F4E2C0">
+        <rect x="24" y="22" width="4.5" height="27" fill="#D9DCE0" stroke="#2A2421" strokeWidth="0.5" />
+        <path d="M 15 49 L 17 40 L 19 49 Z M 19.5 49 L 21.5 42 L 23.5 49 Z" fill="#F2B705" stroke="#2A2421" strokeWidth="0.5" />
+        <rect x="43" y="36" width="17" height="13" fill="#8F6D4C" stroke="#2A2421" strokeWidth="0.5" />
+        {[39, 42.5, 46].map((y) => (
+          <line key={y} x1="43" x2="60" y1={y} y2={y} stroke="#2A2421" strokeWidth="0.8" />
+        ))}
+        <rect x="9" y="49" width="66" height="25" fill="#8E4F3C" />
+        {[0, 1, 2].map((r) =>
+          [0, 1, 2, 3, 4, 5, 6, 7].map((c) => (
+            <rect key={`${r}-${c}`} x={12 + c * 8} y={53 + r * 7} width="5" height="3.6" fill="#1C2233" />
+          )),
+        )}
+      </FilmFrame>
+      <MonoLabel y={136} fill="#F4E2C0">MINIATURE</MonoLabel>
     </Plate>
   );
 }
