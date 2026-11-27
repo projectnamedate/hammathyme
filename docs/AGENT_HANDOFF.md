@@ -1,5 +1,10 @@
 # Hammer Agent Handoff - 2026-11-27
 
+## Latest (2026-11-27, later): harbour added to code animation (`0256d2c`)
+- **Eighth short on `/work/film-animation/code-animation`:** an ink-line harbour at dawn, 20 s at 1080p30 (2.2 MB). It's credited on the page to the line-art-animation skill by JDhruv14. The works blurb, llms files and agents.json now say eight shorts.
+- **Source** stays in the skills test folder, `_tests/linkdump-2026-11-13/N7-line-art/proj/examples/harbour/` (`?debug&film`, captured with `scripts/capture.ts`).
+- **Verified:** typecheck, lint, verify:seo and build pass; 1440 and 390 show no overflow; live 200 for the clip, poster and page; Vercel READY at `0256d2c`; ssoProtection null.
+
 ## Latest (2026-11-27): miniature live (`c3f27d7`)
 - **New piece `/work/film-animation/miniature`**, after stop motion. It's a 10 s three.js perspective-illusion loop: a New York block in flat telephoto turns out to be an HO-scale model town on a desk. The rooftop tank is a stave mug, the spires are pencil stubs, the crane is the desk lamp, and the window is the sky.
 - **Source and render:** source in `films/miniature-desk` (`miniature.html`, page contract `window.render(ms)`); `node render_smooth.mjs miniature.html out.mp4 --fps=30 --to=10` takes about 18 min. The build script lives in the skills session scratchpad; the HTML is the source of truth now.
