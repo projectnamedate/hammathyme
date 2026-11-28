@@ -176,6 +176,11 @@ const nextConfig = {
         destination: "/work/vfx-cgi/portal-worlds",
         permanent: true,
       },
+      {
+        source: "/work/vfx-cgi/set-blocking",
+        destination: "/work/interactive-playable/set-blocking",
+        permanent: true,
+      },
     ];
   },
   turbopack: {

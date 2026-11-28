@@ -169,7 +169,7 @@ function renderPieceDetail(category: CaseStudy, piece: Piece, transitionName: st
   if (key === "vfx-cgi/portal-worlds") return <PortalWorldsDetail transitionName={transitionName} />;
   if (key === "vfx-cgi/environment-swap") return <EnvironmentSwapDetail transitionName={transitionName} />;
   if (key === "vfx-cgi/neural-set-capture") return <NeuralSetCaptureDetail transitionName={transitionName} />;
-  if (key === "vfx-cgi/set-blocking") return <SetBlockingDetail transitionName={transitionName} />;
+  if (key === "interactive-playable/set-blocking") return <SetBlockingDetail transitionName={transitionName} />;
   if (key === "vfx-cgi/humpback-ar") return <HumpbackArDetail transitionName={transitionName} />;
   if (key === "film-animation/equinox") return <EquinoxCampaignDetail transitionName={transitionName} />;
   if (key === "film-animation/the-gunfight") return <TheGunfightDetail transitionName={transitionName} />;
@@ -807,7 +807,7 @@ const SPLAT_STEPS = [
   { src: `${SPLAT_DIR}/step-4-splat-v02.jpg`, label: "04 · gaussian splat", alt: "The rebuilt main street rendered from the trained gaussian splat" },
 ];
 
-const SET_DIR = "/work/vfx-cgi/set-blocking";
+const SET_DIR = "/work/interactive-playable/set-blocking";
 
 const SET_STEPS = [
   { src: `${SET_DIR}/step-reference.jpg`, label: "the reference · one nb2.1 still", alt: "The reference still of a rooftop stair landing at dusk, the door open to the roof" },
@@ -1326,7 +1326,8 @@ function MiniatureDetail({ transitionName }: { transitionName: string }) {
             label="A flat drawing of a New York block opens into depth, then the camera pulls out to show a model town on a desk, and pushes back in."
             className="block aspect-video w-full bg-[var(--ink-deepest)]"
             src={`${MINIATURE_DIR}/miniature-v02.mp4`}
-            poster={`${MINIATURE_DIR}/miniature-v02-poster.jpg`}
+            srcSmall={`${MINIATURE_DIR}/miniature-v02-720.mp4`}
+            poster={`${MINIATURE_DIR}/miniature-v02-poster.webp`}
           />
         </div>
       </div>
