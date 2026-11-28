@@ -455,6 +455,7 @@ function shotAt(ms) {
   return { x: v[0], y: v[1], zf: v[2], W: Math.exp(v[3]), fov: Math.exp(v[4]), H: v[5], lay: Math.min(1, Math.max(0, v[6])), cs: v[7], yaw: v[8], el: v[9], dof: Math.max(0, v[10]) };
 }
 const CUR = { D: 100, dof: 0 };
+let SBOX = null;   // the model's bounds, measured on first use (everything is built by then)
 function place(s) {
   const hf = THREE.MathUtils.degToRad(s.fov), D = (s.W / 2) / Math.tan(hf / 2);             // dolly zoom: W stays framed at zf
   // yaw: the camera swings round the focus point (x, zf) to look at the crossing from a corner; still level, so verticals stay vertical
@@ -465,7 +466,10 @@ function place(s) {
   // so the target stays centred through a dolly zoom. el 0 = the hand-solved y and H as given.
   const vt = Math.tan(hf / 2) / ASPECT, te = Math.tan(THREE.MathUtils.degToRad(s.el)), camY = s.y + D * te, Hs = s.H + te / vt;
   cam.position.y = camY; cam.lookAt(camX - Math.sin(yw), camY, camZ - Math.cos(yw));
-  cam.near = Math.max(.05, Math.min(1, (Math.min(camZ, D) - 8) * .5)); cam.far = Math.hypot(camX, camZ - END, camY) + 260; cam.updateProjectionMatrix();
+  // near plane: from far outside the model (the flat telephoto views sit 800 m back) push it out to most of the distance
+  // to the model's bounds; with near at 1 m, 24-bit depth at 840 m resolves ~4 cm and the glass (4.5 cm proud) fought the wall
+  if (!SBOX) SBOX = new THREE.Box3().setFromObject(scene).expandByScalar(2);
+  cam.near = Math.max(.05, Math.min(1, (Math.min(camZ, D) - 8) * .5), SBOX.distanceToPoint(cam.position) * .8); cam.far = Math.hypot(camX, camZ - END, camY) + 260; cam.updateProjectionMatrix();
   cam.projectionMatrix.elements[9] = -Hs;                                                   // lens shift: puts the horizon at H
   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   CUR.D = D; CUR.dof = s.dof;
