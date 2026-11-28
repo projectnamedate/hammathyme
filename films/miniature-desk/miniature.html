@@ -65,16 +65,16 @@ const asphalt = tex(1024, 1024, (g, w, h) => { g.fillStyle = "#515963"; g.fillRe
   for (let i = 0; i < 8; i++) { g.strokeStyle = "rgba(20,20,35,.35)"; g.lineWidth = 2; g.beginPath(); let x = rnd() * w, y = rnd() * h; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (rnd() - .5) * 60; y += 15 + rnd() * 30; g.lineTo(x, y); } g.stroke(); } }, [2, 6]);
 // roads: the long street and the cross street
 plane(ROADW, 44 - 6, T_(asphalt), 0, 0, -12 - 3);   // ends at the cross street instead of running under it (overlap = flicker)
-plane(80, 6, T_(tex(512, 512, (g, w, h) => { g.fillStyle = "#4E505E"; g.fillRect(0, 0, w, h); }, [1, 1])), 0, .001, 0);
+plane(74, 6, T_(tex(512, 512, (g, w, h) => { g.fillStyle = "#4E505E"; g.fillRect(0, 0, w, h); }, [1, 1])), 0, .001, 0);
 // pavements: raised tiled slabs with ink grid lines and white kerbs, along both sides of the long street and both sides of the cross street
 const walkM = T_(tex(512, 512, (g, w, h) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const k = new THREE.Color("#B9BCC3").offsetHSL(0, 0, (rnd() - .5) * .04); g.fillStyle = "#" + k.getHexString(); g.fillRect(i * 64, j * 64, 64, 64); }
   g.strokeStyle = "#2a2b3c"; g.lineWidth = 4; for (let x = 0; x <= w; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); g.beginPath(); g.moveTo(0, x); g.lineTo(w, x); g.stroke(); } }, [5, 14]));
 function walkway(x0, x1, z0, z1) { const w = x1 - x0, d = z1 - z0; const o = new THREE.Mesh(new THREE.BoxGeometry(w, .16, d), walkM); o.position.set((x0 + x1) / 2, .08, (z0 + z1) / 2); o.receiveShadow = o.castShadow = true; scene.add(o);
   const k = mat("#B9BCC3"); const kb = (bx, bz, bw, bd) => box(bw, .18, bd, k, bx, .09, bz); if (x1 <= -ROADW / 2 + .01) kb(x1 - .08, (z0 + z1) / 2, .16, d); if (x0 >= ROADW / 2 - .01) kb(x0 + .08, (z0 + z1) / 2, .16, d); }
 walkway(-ROADW / 2 - WALK, -ROADW / 2, END, -3); walkway(ROADW / 2, ROADW / 2 + WALK, END, -3);       // along the long street
-walkway(-40, 40, 3, 26); // near side of the cross street
+walkway(-28, 28, 3, 16); // near side of the cross street, kept inside the track oval
 walkway(-40, -ROADW / 2 - WALK, -6, -3); walkway(ROADW / 2 + WALK, 40, -6, -3);
-box(80, .18, .16, mat("#B9BCC3"), 0, .09, 3.0); box(80 - ROADW - 2 * WALK, .18, .16, mat("#B9BCC3"), -40 + (40 - ROADW / 2 - WALK) / 2 - 0, .09, -3.0);
+box(60, .18, .16, mat("#B9BCC3"), 0, .09, 3.0); box(80 - ROADW - 2 * WALK, .18, .16, mat("#B9BCC3"), -40 + (40 - ROADW / 2 - WALK) / 2 - 0, .09, -3.0);
 // zebra crossing over the cross street (bars run along x, stacked toward the far side), and lane markings
 for (let k = 0; k < 7; k++) box(4.6, .02, .42, mat("#EDEFF3"), -.2, .01, 2.4 - k * .82);
 for (let z = -6; z > END + 2; z -= 4) plane(.14, 1.8, mat("#EDEFF3"), 0, .004, z);
@@ -135,9 +135,9 @@ function facade(x, z, w, h, d, col, floors, ry = 0, opts = {}) {
       cyl(.04, .04, h, mat("#8f8da8"), xs + sd * .05, h / 2, -d + .3, 10); });                                                         // panel seams
   }, x, 0, z, ry);
 }
-facade(-9.2, END, 12.6, 10.2, 8, C.wall2, 3, 0, { tankX: 2.2 });                                         // far row, left
-facade(4.6, END, 15, 9.6, 8, C.wall, 3, 0, { sign: 1.2, tank: false });                                     // hero: no tank of its own; the mug behind it stands in
-facade(19.5, END - .5, 14, 10.8, 8, C.wall3, 3, 0, { tankX: 3 });
+facade(-9.2, END, 12.6, 10.2, 6, C.wall2, 3, 0, { tankX: 2.2 });                                         // far row, left
+facade(4.6, END, 15, 9.6, 7, C.wall, 3, 0, { sign: 1.2, tank: false });                                     // hero: no tank of its own; the mug behind it stands in
+facade(17.1, END - .5, 9, 10.8, 3.8, C.wall3, 3, 0, { tankX: 1.4 });   /* narrow and shallow: its back clears the track */
 // buildings and low walls lining the long street (seen edge-on in the flat view, so they vanish)
 for (let i = 0; i < 4; i++) { const z = -7 - i * 7.2;
   facade(-10.5, z, 6.6, 6.6 + (i % 2) * 3.2, 6, [C.wall2, C.wall3][i % 2], 2 + (i % 2), Math.PI / 2, { louvres: false, tank: i % 2 === 0 });
@@ -307,6 +307,7 @@ function person(x, z, ry, o = {}) { return group(() => {
 }, x, .16, z, ry); }
 
 
+const TOWN_N = scene.children.length;   /* everything before this is the town: checked against the track by trackClash() */
 // ---------- the desk: the town is an HO model (1:87) on a baseboard; everything below is built at 87x real size ----------
 const DESK = -1.75, BB = { x0: -48, x1: 48, z0: -48, z1: 32 }, BTOP = -.45;
 const flock = tex(512, 512, (g, w, h) => { g.fillStyle = "#6F8B4E"; g.fillRect(0, 0, w, h);
@@ -317,7 +318,7 @@ const fascia = mat("#1E1C1B");
   rb(8, 2.2, .2, .1, mat("#B8913F"), 30, DESK + .65, BB.z1 + .1); }                    // little brass maker's plate on the fascia
 
 // track: ballast, ties and two rails on an oval round the board; a three-car train laps it once per loop
-const TR = { cx: 0, cz: -9, rx: 44, rz: 37.5 };
+const TR = { cx: 0, cz: -8.3, rx: 45.5, rz: 38 };
 const ell = (t, off = 0) => { const x = TR.rx * Math.cos(t), z = TR.rz * Math.sin(t); const nx = Math.cos(t) / TR.rx, nz = Math.sin(t) / TR.rz, nl = Math.hypot(nx, nz);
   return [TR.cx + x + off * nx / nl, TR.cz + z + off * nz / nl]; };
 { const tor = new THREE.Mesh(new THREE.TorusGeometry(TR.rz, 1.7, 6, 220), mat("#8A8378")); tor.scale.set(TR.rx / TR.rz, 1, .14); tor.rotation.x = -Math.PI / 2; tor.position.set(TR.cx, BTOP, TR.cz); tor.castShadow = tor.receiveShadow = true; scene.add(tor); }
@@ -576,6 +577,13 @@ const PROBE = []; for (const x of [-60, -12, 0, 12, 60]) for (const y of [-2, 4,
 window.probe = (ms) => { ms = ((ms % LOOP) + LOOP) % LOOP; place(shotAt(ms)); cam.updateMatrixWorld();
   return PROBE.map((v) => { const q = v.clone().project(cam); return [q.x * 960, q.y * 540, q.z]; }); };
 window.render = (ms) => { ms = ((ms % LOOP) + LOOP) % LOOP; place(shotAt(ms)); setTrain(ms); draw(); };
+// trackClash(): town objects whose footprint enters the track's band (rails, ballast and a car's half-width)
+window.trackClash = (band = 2.6) => { const out = [], b = new THREE.Box3();
+  scene.children.slice(0, TOWN_N).forEach((o, i) => { o.updateMatrixWorld(true); b.setFromObject(o); if (b.isEmpty() || b.min.y > 6) return;
+    let worst = 1e9; for (let a = 0; a <= 8; a++) for (let c = 0; c <= 8; c++) { const x = b.min.x + (b.max.x - b.min.x) * a / 8, z = b.min.z + (b.max.z - b.min.z) * c / 8;
+      const d = Math.hypot((x - TR.cx) / TR.rx, (z - TR.cz) / TR.rz); worst = Math.min(worst, Math.abs(d - 1) * Math.min(TR.rx, TR.rz)); }
+    if (worst < band) out.push({ i, type: o.type, x: [b.min.x.toFixed(1), b.max.x.toFixed(1)], z: [b.min.z.toFixed(1), b.max.z.toFixed(1)], gap: worst.toFixed(2) }); });
+  return out; };
 window.render(0);
 window.READY = Promise.resolve();
 </script>

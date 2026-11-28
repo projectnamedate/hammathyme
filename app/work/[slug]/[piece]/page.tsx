@@ -1251,8 +1251,8 @@ function MiniatureDetail({ transitionName }: { transitionName: string }) {
           <MiniatureLoop
             label="A flat drawing of a New York block opens into depth, then the camera pulls out to show a model town on a desk, and pushes back in."
             className="block aspect-video w-full bg-[var(--ink-deepest)]"
-            src={`${MINIATURE_DIR}/miniature.mp4`}
-            poster={`${MINIATURE_DIR}/miniature-poster.jpg`}
+            src={`${MINIATURE_DIR}/miniature-v02.mp4`}
+            poster={`${MINIATURE_DIR}/miniature-v02-poster.jpg`}
           />
         </div>
       </div>
