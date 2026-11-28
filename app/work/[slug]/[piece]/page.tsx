@@ -6,6 +6,7 @@ import { TrackedLink } from "@/components/TrackedLink";
 import { ViewLink } from "@/components/ViewLink";
 import { PipelineVisualizer } from "@/components/PipelineVisualizer";
 import { SplatViewer } from "@/components/SplatViewer";
+import { SetBlocking } from "@/components/SetBlocking";
 import { WhaleAR } from "@/components/WhaleAR";
 import { ProjectorFigure } from "@/components/figures/projector/ProjectorFigure";
 import { CarWashFrame } from "@/components/figures/car-wash/CarWashFrame";
@@ -168,6 +169,7 @@ function renderPieceDetail(category: CaseStudy, piece: Piece, transitionName: st
   if (key === "vfx-cgi/portal-worlds") return <PortalWorldsDetail transitionName={transitionName} />;
   if (key === "vfx-cgi/environment-swap") return <EnvironmentSwapDetail transitionName={transitionName} />;
   if (key === "vfx-cgi/neural-set-capture") return <NeuralSetCaptureDetail transitionName={transitionName} />;
+  if (key === "vfx-cgi/set-blocking") return <SetBlockingDetail transitionName={transitionName} />;
   if (key === "vfx-cgi/humpback-ar") return <HumpbackArDetail transitionName={transitionName} />;
   if (key === "film-animation/equinox") return <EquinoxCampaignDetail transitionName={transitionName} />;
   if (key === "film-animation/the-gunfight") return <TheGunfightDetail transitionName={transitionName} />;
@@ -804,6 +806,78 @@ const SPLAT_STEPS = [
   { src: `${SPLAT_DIR}/step-3-hunyuan-mesh.jpg`, label: "03 · hunyuan 3d mesh", alt: "The saloon as a textured Hunyuan 3D mesh render" },
   { src: `${SPLAT_DIR}/step-4-splat-v02.jpg`, label: "04 · gaussian splat", alt: "The rebuilt main street rendered from the trained gaussian splat" },
 ];
+
+const SET_DIR = "/work/vfx-cgi/set-blocking";
+
+const SET_STEPS = [
+  { src: `${SET_DIR}/step-reference.jpg`, label: "the reference · one nb2.1 still", alt: "The reference still of a rooftop stair landing at dusk, the door open to the roof" },
+  { src: `${SET_DIR}/step-light.jpg`, label: "stage 1 · light, colour, camera", alt: "The first Blender stage: blocked forms lit by the sun through the door and a bare bulb" },
+  { src: `${SET_DIR}/step-materials.jpg`, label: "stage 2 · procedural materials", alt: "The second stage: painted plaster, the green dado and worn treads, all procedural" },
+  { src: `${SET_DIR}/step-final.jpg`, label: "the cycles frame · baked for the web", alt: "The finished Cycles frame of the landing with the mop, bucket and tied papers" },
+];
+
+function SetBlockingDetail({ transitionName }: { transitionName: string }) {
+  const frameStyle: CSSProperties = { viewTransitionName: transitionName };
+  return (
+    <section className="mx-auto max-w-[1320px]">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-x-8">
+        <aside className="md:col-span-3">
+          <p className="font-display text-[clamp(18px,1.5vw,24px)] font-light lowercase leading-[1.4] tracking-normal text-[var(--ink-1)]">
+            a rooftop stair landing at dusk, built in blender from one reference still and lit in
+            cycles. step onto the set, pick a lens, pull focus and frame your coverage.
+          </p>
+          <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-[var(--ink-4)] pt-4">
+            {[
+              ["reference", "one nb2.1 still"],
+              ["set", "blender 5.3 · procedural only · cycles bake"],
+              ["camera", "16–85 mm on a 36 mm sensor · thin-lens focus"],
+              ["controls", "drag to pan · tap to focus · wasd or two fingers to move · q e to boom"],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--cinnamon)]">
+                  {label}
+                </dt>
+                <dd className="mt-2 font-mono text-[10px] uppercase leading-[1.65] tracking-[0.14em] text-[var(--ink-2)]">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+
+        <div
+          className="relative overflow-hidden border border-[var(--ink-3)] bg-[var(--cream-1)] p-2 shadow-[0_24px_80px_rgba(31,7,7,0.08)] md:col-span-9 md:p-4"
+          style={frameStyle}
+        >
+          <SetBlocking
+            manifest={`${SET_DIR}/manifest.json`}
+            poster={`${SET_DIR}/poster.jpg`}
+            posterAlt="The stair landing at dusk from the stair: green dado, a bare bulb, the door open to the roof and a water tower"
+          />
+        </div>
+      </div>
+
+      <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+        {SET_STEPS.map((step) => (
+          <figure key={step.src} className="border border-[var(--ink-4)] bg-[var(--cream-1)] p-2">
+            <Image src={step.src} alt={step.alt} width={1280} height={720} sizes="(min-width: 768px) 25vw, 50vw" className="aspect-video w-full object-cover" />
+            <figcaption className="mt-3 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ink-2)]">{step.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div className="mt-10 grid grid-cols-1 gap-6 border-y border-[var(--ink-4)] py-5 md:grid-cols-12 md:gap-x-8">
+        <p className="font-display text-[clamp(18px,1.5vw,24px)] font-light lowercase leading-[1.4] tracking-normal text-[var(--ink-1)] md:col-span-7">
+          a third way to block a production, next to a gaussian splat and a grey box: a real set from
+          one picture, lit once, with real lenses on it.
+        </p>
+        <p className="font-mono text-[10px] uppercase leading-[1.65] tracking-[0.14em] text-[var(--ink-2)] md:col-span-5">
+          the lighting is baked from cycles with its own grade; the haze, the floor&apos;s reflection and the lens are live.
+        </p>
+      </div>
+    </section>
+  );
+}
 
 function NeuralSetCaptureDetail({ transitionName }: { transitionName: string }) {
   const frameStyle: CSSProperties = { viewTransitionName: transitionName };

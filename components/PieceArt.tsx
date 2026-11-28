@@ -34,6 +34,7 @@ const SPECIMENS: Record<string, () => ReactElement> = {
   "motion-graphics/spotify-titles": SpotifyTitles,
   "vfx-cgi/environment-swap": EnvironmentSwap,
   "vfx-cgi/neural-set-capture": NeuralSetCapture,
+  "vfx-cgi/set-blocking": SetBlockingCard,
   "vfx-cgi/humpback-ar": HumpbackAr,
   "pipelines-tools/pipeline-visualizer": PipelineVisualizerCard,
   "pipelines-tools/creative-skills": CreativeSkills,
@@ -826,6 +827,29 @@ function NeuralSetCapture() {
       >
         GAUSSIAN SPLAT
       </text>
+    </Plate>
+  );
+}
+
+function SetBlockingCard() {
+  // the landing through a 1.85 viewfinder: green dado, the bulb, the doorway open to a dusk roof
+  return (
+    <Plate bg="#1E1712" frame="#4A3A2E">
+      <rect x="16" y="30" width="88" height="62" fill="#C99E74" />
+      <path d="M16 92 L16 62 L44 50 L44 92 Z M104 92 L104 54 L76 46 L76 92 Z" fill="#2F4636" />
+      <rect x="48" y="44" width="24" height="48" fill="#EADBC3" />
+      <rect x="50.5" y="46.5" width="19" height="45.5" fill="#9DB7D8" />
+      <rect x="57" y="62" width="3.6" height="7" fill="#46566E" />
+      <rect x="50.5" y="80" width="19" height="12" fill="#6F7F99" />
+      <path d="M72 44 L79 47 L79 92 L72 92 Z" fill="#B2432F" />
+      <line x1="56" y1="30" x2="56" y2="38" stroke="#2A2421" strokeWidth="0.4" />
+      <circle cx="56" cy="39.5" r="1.6" fill="#FFF1D6" />
+      <circle cx="56" cy="39.5" r="4.5" fill="#FFE2B0" opacity="0.25" />
+      <g fill="none" stroke="#F4E2C0" strokeWidth="0.8">
+        <path d="M16 36 L16 30 L22 30 M98 30 L104 30 L104 36 M16 86 L16 92 L22 92 M98 92 L104 92 L104 86" />
+        <path d="M58 61 L62 61 M60 59 L60 63" />
+      </g>
+      <MonoLabel y={136} fill="#F4E2C0">SET · 16–85 MM</MonoLabel>
     </Plate>
   );
 }

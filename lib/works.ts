@@ -118,7 +118,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     year: "2026",
     client: "selected",
     summary:
-      "real-time worlds and 3d pipelines: a glowing bay in hand-written shaders, splat worlds joined by bubble portals, a gunfight street trained into a gaussian splat, a life-size whale in augmented reality, and runway world swaps.",
+      "real-time worlds and 3d pipelines: a glowing bay in hand-written shaders, splat worlds joined by bubble portals, a gunfight street trained into a gaussian splat, a stair landing to block shots in, a life-size whale in augmented reality, and runway world swaps.",
     tint: "var(--cinnamon)",
     hero: { main: "vfx", italic: "+ cgi" },
     pieces: [
@@ -145,6 +145,14 @@ export const CASE_STUDIES: CaseStudy[] = [
         blurb: "the gunfight's main street rebuilt from film frames with Hunyuan 3D, assembled in Blender, and trained into a gaussian splat you can orbit.",
         status: "live",
         tint: "#291B13",
+      },
+      {
+        slug: "set-blocking",
+        title: "set blocking",
+        year: "2026",
+        blurb: "a stair landing built in Blender from one reference still and baked in Cycles, opened as a set you can block shots in: real lenses, real focus.",
+        status: "live",
+        tint: "#3A4A3C",
       },
       {
         slug: "humpback-ar",
@@ -488,6 +496,7 @@ const DETAIL_READY_KEYS = new Set([
   "vfx-cgi/portal-worlds",
   "vfx-cgi/environment-swap",
   "vfx-cgi/neural-set-capture",
+  "vfx-cgi/set-blocking",
   "vfx-cgi/humpback-ar",
   "pipelines-tools/pipeline-visualizer",
   "pipelines-tools/creative-skills",

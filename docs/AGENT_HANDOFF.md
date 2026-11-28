@@ -1,4 +1,15 @@
-# Hammer Agent Handoff - 2026-11-27
+# Hammer Agent Handoff - 2026-11-28
+
+## Latest (2026-11-28): set blocking live; miniature v02 (`06cfd49`)
+- **New piece `/work/vfx-cgi/set-blocking`**, after neural set capture: the N4 rooftop stair landing (Blender 5.3, procedural only), with its Cycles lighting and grade baked into six WebP atlases (`landing.glb`, 2.8 MB). `components/SetBlocking.tsx` is a poster-first, click-to-load three.js viewer:
+  - 16–85 mm lenses on a 36 mm sensor, thin-lens depth of field from a depth pre-pass, tap to rack focus, f/1.4–11;
+  - frame lines at 16:9, 1.85 and 2.39; "frame it" saves shots; six starter shots from `manifest.json`;
+  - drag to pan; WASD or two fingers to move; Q/E to boom; raycast collision;
+  - live on top of the bake: the bulb (bloom), a door haze glow and shaft, `FogExp2` on the outdoor materials only, a blurred floor `Reflector`, and grain and vignette after `OutputPass`.
+- **Rebuild the set:** in `~/Desktop/vibe/_tests/linkdump-2026-11-13/N4-blender-film`, run `scripts/bake_for_web.py` (128 samples, about 8.5 min on the Mac GPU), then `scripts/package_web.py BAKE_DIR public/work/vfx-cgi/set-blocking`. The packager writes the GLB, `sky.webp` and the manifest (shots are in three.js coordinates).
+- **Miniature v02:** the train no longer leaves its rails on the wide curves (`trackClash()` probe in `films/miniature-desk/miniature.html`); media renamed `miniature-v02.*`.
+- **Verified:** typecheck, lint, verify:seo and build pass. 60 fps in headless Chrome with no console errors; keyboard-only works under reduced motion; no overflow at 390.
+- **Open:** Lighthouse mobile on both new routes is unverified (the PSI API daily quota is exhausted, and there's no local Lighthouse installed or audited).
 
 ## Latest (2026-11-27, later): harbour added to code animation (`0256d2c`)
 - **Eighth short on `/work/film-animation/code-animation`:** an ink-line harbour at dawn, 20 s at 1080p30 (2.2 MB). It's credited on the page to the line-art-animation skill by JDhruv14. The works blurb, llms files and agents.json now say eight shorts.
