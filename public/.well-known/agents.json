@@ -48,6 +48,7 @@
     { "path": "/work/interactive-playable/car-wash", "purpose": "playable car wash Colorfigures drawing: pay, pull in, wash through foam, brushes, rinse, wax and blowers, drive off; no provider calls" },
     { "path": "/work/interactive-playable/set-blocking", "purpose": "set blocking: a rooftop stair landing built in Blender 5.3 from one reference still, procedural materials only, its Cycles lighting baked for the web; a three.js viewer with real lenses (16 to 85 mm on a 36 mm sensor), tap-to-focus depth of field, f-stops, aspect mattes and saved shots; no provider calls" },
     { "path": "/work/motion-graphics", "purpose": "motion graphics portfolio category" },
+    { "path": "/work/motion-graphics/sting-machine", "purpose": "sting machine: type a brand, pick one of six styles (art deco, swiss, kinetic construct, spy titles, risograph, hologram) and a six-second logo sting is drawn live in canvas with its sound; downloadable; no provider calls" },
     { "path": "/work/motion-graphics/chrome-hammer", "purpose": "chrome hammer, a six-second three.js loop: a chrome drop splits, rains into the hammer wordmark and melts back, drawn and scored in code" },
     { "path": "/work/motion-graphics/internet-capital-markets", "purpose": "ICM film teaser with title cards, lower thirds, and screen inserts" },
     { "path": "/work/motion-graphics/reel", "purpose": "Hammer motion graphics reel with public video asset" },

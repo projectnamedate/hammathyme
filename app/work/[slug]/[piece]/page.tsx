@@ -7,6 +7,7 @@ import { ViewLink } from "@/components/ViewLink";
 import { PipelineVisualizer } from "@/components/PipelineVisualizer";
 import { SplatViewer } from "@/components/SplatViewer";
 import { SetBlocking } from "@/components/SetBlocking";
+import { StingMachine } from "@/components/StingMachine";
 import { WhaleAR } from "@/components/WhaleAR";
 import { ProjectorFigure } from "@/components/figures/projector/ProjectorFigure";
 import { CarWashFrame } from "@/components/figures/car-wash/CarWashFrame";
@@ -148,6 +149,7 @@ function renderPieceDetail(category: CaseStudy, piece: Piece, transitionName: st
   if (key === "motion-graphics/internet-capital-markets") {
     return <InternetCapitalMarketsDetail transitionName={transitionName} />;
   }
+  if (key === "motion-graphics/sting-machine") return <StingMachineDetail transitionName={transitionName} />;
   if (key === "motion-graphics/spring-health") {
     return <SpringHealthDetail transitionName={transitionName} />;
   }
@@ -873,6 +875,100 @@ function SetBlockingDetail({ transitionName }: { transitionName: string }) {
         </p>
         <p className="font-mono text-[10px] uppercase leading-[1.65] tracking-[0.14em] text-[var(--ink-2)] md:col-span-5">
           the lighting is baked from cycles with its own grade; the haze, the floor&apos;s reflection and the lens are live.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+const STING_DIR = "/work/motion-graphics/sting-machine";
+
+const STING_STYLES = [
+  { id: "art-deco", label: "art deco", alt: "A gold art deco sting: a stepped arch and sunburst around a brand name in gold capitals" },
+  { id: "swiss-motion", label: "swiss", alt: "A Swiss grid sting: black bars, a giant grey numeral, a red square and a flush-left brand name" },
+  { id: "kinetic-construct", label: "kinetic construct", alt: "A Bauhaus sting: a yellow circle, blue quarter circle and red triangle beside a black brand block" },
+  { id: "spy-titles", label: "spy titles", alt: "A cut-paper sting: an orange ground, black and blue paper bars, the name slammed onto a cream sheet" },
+  { id: "risograph", label: "risograph", alt: "A risograph sting: a yellow halftone sun, a blue field and the brand printed in fluorescent pink" },
+  { id: "hologram-hud", label: "hologram", alt: "A hologram sting: the brand as a cyan wireframe of light above a projector pad, with a scanning HUD" },
+];
+
+function StingMachineDetail({ transitionName }: { transitionName: string }) {
+  const frameStyle: CSSProperties = { viewTransitionName: transitionName };
+  return (
+    <section className="mx-auto max-w-[1320px]">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-x-8">
+        <aside className="md:col-span-3">
+          <p className="font-display text-[clamp(18px,1.5vw,24px)] font-light lowercase leading-[1.4] tracking-normal text-[var(--ink-1)]">
+            type a brand, pick one of six styles and watch a six-second logo sting play, sound and all.
+            download the one you like.
+          </p>
+          <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-[var(--ink-4)] pt-4">
+            {[
+              ["styles", "art deco · swiss · kinetic construct · spy titles · risograph · hologram"],
+              ["picture", "drawn live in canvas · every frame a function of time"],
+              ["sound", "elevenlabs sound effects · the logo lands on each sting's hit"],
+              ["controls", "type · pick a style · play · download"],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--cinnamon)]">
+                  {label}
+                </dt>
+                <dd className="mt-2 font-mono text-[10px] uppercase leading-[1.65] tracking-[0.14em] text-[var(--ink-2)]">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+
+        <div
+          className="relative overflow-hidden border border-[var(--ink-3)] bg-[var(--cream-1)] p-2 shadow-[0_24px_80px_rgba(31,7,7,0.08)] md:col-span-9 md:p-4"
+          style={frameStyle}
+        >
+          <StingMachine
+            base={STING_DIR}
+            poster={`${STING_DIR}/poster.jpg`}
+            posterAlt="The kinetic construct sting: a yellow circle, blue quarter circle and red triangle beside the word nordlys"
+          />
+        </div>
+      </div>
+
+      <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4">
+        {STING_STYLES.map((s) => (
+          <figure key={s.id} className="border border-[var(--ink-4)] bg-[var(--cream-1)] p-2">
+            <Image src={`${STING_DIR}/still-${s.id}.jpg`} alt={s.alt} width={640} height={360} sizes="(min-width: 768px) 16vw, 50vw" className="aspect-video w-full object-cover" />
+            <figcaption className="mt-3 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--ink-2)]">{s.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div className="mt-10 grid grid-cols-1 gap-6 border-y border-[var(--ink-4)] py-5 md:grid-cols-12 md:gap-x-8">
+        <p className="font-display text-[clamp(18px,1.5vw,24px)] font-light lowercase leading-[1.4] tracking-normal text-[var(--ink-1)] md:col-span-7">
+          six motion styles from one style library, rebuilt as a machine that runs in your browser.
+        </p>
+        <p className="font-mono text-[10px] uppercase leading-[1.65] tracking-[0.14em] text-[var(--ink-2)] md:col-span-5">
+          made by hammer with the{" "}
+          <TrackedLink
+            event="outbound_click"
+            data={{ piece: "sting-machine", target: "moodreel" }}
+            href="https://github.com/gnipbao/moodreel"
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-[var(--ink-3)] underline-offset-4 hover:text-[var(--cinnamon)]"
+            data-cursor="link"
+            data-cursor-label="open"
+          >
+            moodreel skill by gnipbao
+          </TrackedLink>{" "}
+          (
+          <a
+            href="/licenses/moodreel.txt"
+            className="underline decoration-[var(--ink-3)] underline-offset-4 hover:text-[var(--cinnamon)]"
+            data-cursor="link"
+          >
+            mit
+          </a>
+          ). fonts under the sil open font license.
         </p>
       </div>
     </section>

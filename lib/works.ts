@@ -233,6 +233,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     hero: { main: "motion", italic: "graphics" },
     pieces: [
       {
+        slug: "sting-machine",
+        title: "sting machine",
+        year: "2026",
+        blurb: "type a brand, pick one of six styles and a six-second logo sting plays in your browser, with its sound.",
+        status: "live",
+        tint: "#F7EFDF",
+      },
+      {
         slug: "chrome-hammer",
         title: "chrome hammer",
         year: "2026",
@@ -487,6 +495,7 @@ const DETAIL_READY_KEYS = new Set([
   "brand-systems/hammer",
   "brand-systems/kira",
   "brand-systems/agentify",
+  "motion-graphics/sting-machine",
   "motion-graphics/chrome-hammer",
   "motion-graphics/reel",
   "motion-graphics/internet-capital-markets",

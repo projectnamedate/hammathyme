@@ -1,4 +1,10 @@
-# Hammer Agent Handoff - 2026-11-28
+# Hammer Agent Handoff - 2026-11-30
+
+## Latest (2026-11-30): sting machine live
+- **New piece `/work/motion-graphics/sting-machine`** (first in motion graphics): type a brand, pick one of six styles, a six-second logo sting is drawn live in canvas with an ElevenLabs sound-effect sting; download records the canvas and sound with the browser's MediaRecorder (MP4 in Chrome/Safari, WebM fallback).
+- Assets in `public/work/motion-graphics/sting-machine/`: `styles.js` (six `draw(g, t, brand)` styles, each keyed to its sting's measured hit), `kit/` (moodreel kit modules, MIT), `fonts/` (OFL, licences beside them), `sound/`, poster and stills. Loaded only after "open the machine" (`components/StingMachine.tsx`, dynamic `import` with `webpackIgnore`).
+- Source and test renders: skills test T5, `~/Desktop/vibe/_tests/linkdump-2026-11-28/T5-sting/` (`NOTES.md`). Never synthesize sound in code (Hammer, 2026-11-30).
+
 
 ## Latest (2026-11-28): set blocking live; miniature v02 (`06cfd49`)
 - **New piece `/work/interactive-playable/set-blocking`** (moved from vfx + cgi on Hammer's call; the old URL 308s), after car wash: the N4 rooftop stair landing (Blender 5.3, procedural only), with its Cycles lighting and grade baked into six WebP atlases (`landing.glb`, 2.8 MB). `components/SetBlocking.tsx` is a poster-first, click-to-load three.js viewer:

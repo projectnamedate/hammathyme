@@ -43,6 +43,7 @@ const SPECIMENS: Record<string, () => ReactElement> = {
   "interactive-playable/slopocalypse": Slopocalypse,
   "interactive-playable/car-wash": CarWash,
   "interactive-playable/set-blocking": SetBlockingCard,
+  "motion-graphics/sting-machine": StingMachineCard,
   "vfx-cgi/bioluminescent-bay": BioBay,
   "vfx-cgi/portal-worlds": PortalWorlds,
   "film-animation/equinox": EquinoxCampaign,
@@ -827,6 +828,34 @@ function NeuralSetCapture() {
       >
         GAUSSIAN SPLAT
       </text>
+    </Plate>
+  );
+}
+
+function StingMachineCard() {
+  // six sting styles as six small frames: deco gold, swiss red, bauhaus primaries, spy orange, riso pink, hologram cyan
+  return (
+    <Plate bg="#F7EFDF" frame="#D9CDB4">
+      <rect x="16" y="22" width="42" height="24" fill="#15100B" />
+      <path d="M31 44 L31 28 L43 28 L43 44" fill="none" stroke="#D9A94A" strokeWidth="0.8" />
+      <rect x="62" y="22" width="42" height="24" fill="#F2F0EA" />
+      <rect x="66" y="35" width="24" height="3" fill="#141414" />
+      <rect x="93" y="25" width="7" height="7" fill="#E30613" />
+      <rect x="16" y="50" width="42" height="24" fill="#FBF3E4" />
+      <circle cx="44" cy="58" r="6" fill="#FDC00F" />
+      <path d="M30 70 L30 62 A8 8 0 0 1 38 70 Z" fill="#2353A7" />
+      <rect x="20" y="67" width="10" height="3" fill="#161516" />
+      <rect x="62" y="50" width="42" height="24" fill="#F07A28" />
+      <rect x="62" y="50" width="20" height="8" fill="#1C1A1A" />
+      <rect x="77" y="57" width="16" height="12" fill="#EFE4C9" />
+      <rect x="16" y="78" width="42" height="24" fill="#F4EEE2" />
+      <circle cx="48" cy="86" r="5" fill="#FFE800" />
+      <rect x="20" y="88" width="20" height="5" fill="#FF48B0" />
+      <rect x="16" y="96" width="42" height="6" fill="#3D5588" />
+      <rect x="62" y="78" width="42" height="24" fill="#04080B" />
+      <ellipse cx="83" cy="97" rx="10" ry="2.2" fill="none" stroke="#3FF2FF" strokeWidth="0.5" />
+      <rect x="71" y="86" width="24" height="4" fill="none" stroke="#3FF2FF" strokeWidth="0.5" />
+      <MonoLabel y={136} fill="#3A2E22">STING · 6 STYLES</MonoLabel>
     </Plate>
   );
 }
