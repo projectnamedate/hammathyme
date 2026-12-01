@@ -1,6 +1,12 @@
 # Hammer Agent Handoff - 2026-11-30
 
-## Latest (2026-11-30): sting machine live
+## Latest (2026-11-30): touch grass live
+- **New piece `/work/interactive-playable/touch-grass`**: a three.js sprite-stack roguelite about looking up from your phone (five parks, a daily park, phone, keys and gamepad). The detail page iframes the static Vite build in `public/work/interactive-playable/touch-grass/` (built with `base: './'`, so it runs at any path).
+- Source in `games/touch-grass/` (text only; its `public/` art and audio stay on disk, see its `.gitignore`). Rebuild: `cd games/touch-grass && npm ci && npm run build`, then copy `dist/` over the public folder. `npm test` runs the sim tests and `node tools/balance.ts 100 1` runs the balance bot. `games/` is excluded from the site's tsconfig, eslint and `.vercelignore`.
+- Balance at ship (Hammer: "too hard … needs more life or a way to recharge it", "don't make it too easy"): 3 cracks, and every grass patch touched mends one. The bot wins 78% of day-1 runs, up from 50%.
+- Credits: loktar's sprite-stack-animation kit and pixelfx (both MIT, `public/licenses/`).
+
+## Earlier (2026-11-30): sting machine live
 - **New piece `/work/motion-graphics/sting-machine`** (first in motion graphics): type a brand, pick one of six styles, a six-second logo sting is drawn live in canvas with an ElevenLabs sound-effect sting; download records the canvas and sound with the browser's MediaRecorder (MP4 in Chrome/Safari, WebM fallback).
 - Assets in `public/work/motion-graphics/sting-machine/`: `styles.js` (six `draw(g, t, brand)` styles, each keyed to its sting's measured hit), `kit/` (moodreel kit modules, MIT), `fonts/` (OFL, licences beside them), `sound/`, poster and stills. Loaded only after "open the machine" (`components/StingMachine.tsx`, dynamic `import` with `webpackIgnore`).
 - Source and test renders: skills test T5, `~/Desktop/vibe/_tests/linkdump-2026-11-28/T5-sting/` (`NOTES.md`). Never synthesize sound in code (Hammer, 2026-11-30).

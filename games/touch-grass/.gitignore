@@ -1,0 +1,7 @@
+# Media and builds stay on disk; the playable build is in public/work/interactive-playable/touch-grass.
+public/
+out/
+dist/
+node_modules/
+__pycache__/
+.DS_Store

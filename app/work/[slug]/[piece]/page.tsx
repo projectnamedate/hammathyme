@@ -13,6 +13,7 @@ import { ProjectorFigure } from "@/components/figures/projector/ProjectorFigure"
 import { CarWashFrame } from "@/components/figures/car-wash/CarWashFrame";
 import { SushiScrambleGame } from "@/components/games/sushi-scramble/SushiScrambleGame";
 import { SlopocalypseFrame } from "@/components/games/slopocalypse/SlopocalypseFrame";
+import { TouchGrassFrame } from "@/components/games/touch-grass/TouchGrassFrame";
 import { BioBayFrame } from "@/components/games/bio-bay/BioBayFrame";
 import { PortalWorldsFrame } from "@/components/games/portal-worlds/PortalWorldsFrame";
 import { Wordmark } from "@/components/Wordmark";
@@ -165,6 +166,7 @@ function renderPieceDetail(category: CaseStudy, piece: Piece, transitionName: st
   if (key === "pipelines-tools/qc-by-measurement") return <QcDetail transitionName={transitionName} />;
   if (key === "interactive-playable/sushi-scramble") return <SushiScrambleDetail transitionName={transitionName} />;
   if (key === "interactive-playable/35mm-projector") return <ProjectorDetail transitionName={transitionName} />;
+  if (key === "interactive-playable/touch-grass") return <TouchGrassDetail transitionName={transitionName} />;
   if (key === "interactive-playable/slopocalypse") return <SlopocalypseDetail transitionName={transitionName} />;
   if (key === "interactive-playable/car-wash") return <CarWashDetail transitionName={transitionName} />;
   if (key === "vfx-cgi/bioluminescent-bay") return <BioBayDetail transitionName={transitionName} />;
@@ -308,6 +310,78 @@ function ProjectorDetail({ transitionName }: { transitionName: string }) {
             reveal film made with the anatomy-reveal skill by ann nguyen · 10 s
           </p>
         </div>
+      </div>
+    </section>
+  );
+}
+
+const TOUCH_GRASS_FACTS = [
+  ["how to play", "walk to the glowing grass and kneel to touch it · notifications chase you · swipe them away, or look up and they turn into birds and butterflies · touching grass mends a crack in your screen · five parks in one day, then the feed"],
+  ["controls", "wasd or arrows walk · hold space to look up · click a notification to swipe it · e uses an item · gamepad works · keys rebind in settings"],
+  ["touch", "drag anywhere to walk · hold look up · tap a notification to swipe it away · let go on the grass to kneel"],
+  ["built with", "three.js · sprite stacks drawn on the gpu · a seeded game sim with a bot that plays it"],
+  ["ai assets", "props: gpt image 2.6 and hunyuan 3d · sound: elevenlabs · music: suno"],
+];
+
+function TouchGrassDetail({ transitionName }: { transitionName: string }) {
+  const frameStyle: CSSProperties = { viewTransitionName: transitionName };
+  return (
+    <section className="mx-auto max-w-[1320px]">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-x-8">
+        <aside className="md:col-span-3">
+          <p className="font-display text-[clamp(18px,1.5vw,24px)] font-light lowercase leading-[1.4] tracking-normal text-[var(--ink-1)]">
+            A roguelite about looking up. Head down, the world shrinks to your phone and the notifications close in.
+            Look up and the park opens, until the fomo pulls you back.
+          </p>
+          <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-[var(--ink-4)] pt-4">
+            {TOUCH_GRASS_FACTS.map(([label, value]) => (
+              <div key={label}>
+                <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--cinnamon)]">{label}</dt>
+                <dd className="mt-2 font-mono text-[10px] uppercase leading-[1.65] tracking-[0.14em] text-[var(--ink-2)]">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+        <div className="relative md:col-span-9" style={frameStyle}>
+          <TouchGrassFrame />
+        </div>
+      </div>
+
+      <div className="mt-10 grid grid-cols-1 gap-6 border-y border-[var(--ink-4)] py-5 md:grid-cols-12 md:gap-x-8">
+        <p className="font-display text-[clamp(18px,1.5vw,24px)] font-light lowercase leading-[1.4] tracking-normal text-[var(--ink-1)] md:col-span-7">
+          every park is new, grown from a seed, and there is one daily park everyone plays.
+        </p>
+        <p className="font-mono text-[10px] uppercase leading-[1.65] tracking-[0.14em] text-[var(--ink-2)] md:col-span-5">
+          made by hammer with{" "}
+          <TrackedLink
+            event="outbound_click"
+            data={{ piece: "touch-grass", target: "sprite-stack-animation" }}
+            href="https://github.com/loktar00/sprite-stack-animation"
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-[var(--ink-3)] underline-offset-4 hover:text-[var(--cinnamon)]"
+            data-cursor="link"
+            data-cursor-label="open"
+          >
+            loktar&apos;s sprite-stack-animation kit
+          </TrackedLink>{" "}
+          (<a href="/licenses/sprite-stack-animation.txt" className="underline decoration-[var(--ink-3)] underline-offset-4 hover:text-[var(--cinnamon)]" data-cursor="link">mit</a>) and the{" "}
+          <TrackedLink
+            event="outbound_click"
+            data={{ piece: "touch-grass", target: "pixelfx" }}
+            href="https://github.com/patch-gg/pixelfx"
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-[var(--ink-3)] underline-offset-4 hover:text-[var(--cinnamon)]"
+            data-cursor="link"
+            data-cursor-label="open"
+          >
+            pixelfx effects by patch and hugo duprez
+          </TrackedLink>{" "}
+          (<a href="/licenses/pixelfx.txt" className="underline decoration-[var(--ink-3)] underline-offset-4 hover:text-[var(--cinnamon)]" data-cursor="link">mit</a>).
+        </p>
       </div>
     </section>
   );

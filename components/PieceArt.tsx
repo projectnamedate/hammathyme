@@ -40,6 +40,7 @@ const SPECIMENS: Record<string, () => ReactElement> = {
   "pipelines-tools/qc-by-measurement": QcByMeasurement,
   "interactive-playable/sushi-scramble": SushiScramble,
   "interactive-playable/35mm-projector": ProjectorAnatomy,
+  "interactive-playable/touch-grass": TouchGrassCard,
   "interactive-playable/slopocalypse": Slopocalypse,
   "interactive-playable/car-wash": CarWash,
   "interactive-playable/set-blocking": SetBlockingCard,
@@ -484,6 +485,29 @@ function ProjectorAnatomy() {
         <circle cx="89.5" cy="82" r="1.9" fill="#2B2F33" stroke="none" />
       </g>
       <MonoLabel fill="#5F625F">GENEVA · 24 FPS</MonoLabel>
+    </Plate>
+  );
+}
+
+function TouchGrassCard() {
+  // the park sign green: a cracked phone with its red badge above one tuft of grass in the paving
+  const blades = [[48, 6, -5], [52, 10, -2], [56, 14, 0], [60, 16, 1], [64, 13, 2], [68, 9, 4], [72, 5, 6]];
+  return (
+    <Plate bg="#2E5E3E" frame="#183524">
+      <g stroke="#22472F" strokeWidth="0.7">
+        {[100, 110, 120].map((y) => <line key={y} x1="12" y1={y} x2="108" y2={y} />)}
+        {[28, 52, 76, 100].map((x, i) => <line key={x} x1={x - (i % 2) * 12} y1="100" x2={x - (i % 2) * 12} y2="130" />)}
+      </g>
+      <rect x="44" y="30" width="32" height="56" rx="4.5" fill="#1F222B" />
+      <rect x="47" y="34" width="26" height="48" rx="2.5" fill="#8FE2FF" />
+      <path d="M 66 34 L 61 47 L 67 53 L 58 66 M 61 47 L 52 50 M 67 53 L 73 57" stroke="#F7FDFF" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+      <circle cx="74" cy="31" r="5" fill="#E5483B" />
+      <circle cx="74" cy="31" r="1.3" fill="#F7FDFF" />
+      <ellipse cx="60" cy="116" rx="17" ry="4" fill="#22472F" />
+      <g stroke="#9BD35A" strokeWidth="1.6" strokeLinecap="round" fill="none">
+        {blades.map(([x, h, lean]) => <path key={x} d={`M ${x} 116 q ${lean * 0.3} ${-h * 0.6} ${lean} ${-h}`} />)}
+      </g>
+      <MonoLabel fill="#F1EAD2">TOUCH GRASS</MonoLabel>
     </Plate>
   );
 }

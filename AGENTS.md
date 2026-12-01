@@ -249,7 +249,7 @@ an editorial portfolio index only: header, plinth grid, footer. Long demos and
 case-study surfaces live behind detail pages. Current ready detail routes are:
 `/work/film-animation/{equinox,the-gunfight,code-animation,stop-motion,miniature}` (`/toast` 308s to `/stop-motion`),
 `/work/vfx-cgi/{bioluminescent-bay,portal-worlds,neural-set-capture,humpback-ar,environment-swap}`,
-`/work/interactive-playable/{sushi-scramble,35mm-projector,slopocalypse,car-wash,set-blocking}`,
+`/work/interactive-playable/{sushi-scramble,touch-grass,35mm-projector,slopocalypse,car-wash,set-blocking}`,
 `/work/motion-graphics/{sting-machine,chrome-hammer,internet-capital-markets,reel,spring-health,spotify-titles}`,
 `/work/pipelines-tools/{pipeline-visualizer,creative-skills,qc-by-measurement}`,
 `/work/websites/{hammer,kira,agentify,coefficient}`, and

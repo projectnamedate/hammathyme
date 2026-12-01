@@ -195,6 +195,14 @@ export const CASE_STUDIES: CaseStudy[] = [
         tint: "#F2F0E5",
       },
       {
+        slug: "touch-grass",
+        title: "touch grass",
+        year: "2026",
+        blurb: "a roguelite about looking up from your phone: dodge notifications across five parks in one day and touch the grass.",
+        status: "live",
+        tint: "#2E5E3E",
+      },
+      {
         slug: "slopocalypse",
         title: "slopocalypse",
         year: "2026",

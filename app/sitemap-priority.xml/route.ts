@@ -18,6 +18,7 @@ const PRIORITY_SITEMAP_ROUTES = [
   { path: "/work/film-animation/code-animation", priority: "0.8", changeFrequency: "monthly" },
   { path: "/work/pipelines-tools/pipeline-visualizer", priority: "0.8", changeFrequency: "monthly" },
   { path: "/work/interactive-playable/sushi-scramble", priority: "0.8", changeFrequency: "monthly" },
+  { path: "/work/interactive-playable/touch-grass", priority: "0.8", changeFrequency: "monthly" },
   { path: "/work/interactive-playable/set-blocking", priority: "0.8", changeFrequency: "monthly" },
   { path: "/work/motion-graphics/sting-machine", priority: "0.8", changeFrequency: "monthly" },
   { path: "/work/brand-systems/hammer", priority: "0.8", changeFrequency: "monthly" },
