@@ -5,6 +5,7 @@
 - Source in `games/touch-grass/` (text only; its `public/` art and audio stay on disk, see its `.gitignore`). Rebuild: `cd games/touch-grass && npm ci && npm run build`, then copy `dist/` over the public folder. `npm test` runs the sim tests and `node tools/balance.ts 100 1` runs the balance bot. `games/` is excluded from the site's tsconfig, eslint and `.vercelignore`.
 - Balance at ship (Hammer: "too hard … needs more life or a way to recharge it", "don't make it too easy"): 3 cracks, and every grass patch touched mends one. The bot wins 78% of day-1 runs, up from 50%.
 - Credits: loktar's sprite-stack-animation kit and pixelfx (both MIT, `public/licenses/`).
+- A new detail piece needs its key in `DETAIL_READY_KEYS` (`lib/works.ts`). Without it the page is never prerendered, and a same-named folder in `public/` answers the route instead: the first touch grass deploy served the game's own index.html at the detail URL.
 
 ## Earlier (2026-11-30): sting machine live
 - **New piece `/work/motion-graphics/sting-machine`** (first in motion graphics): type a brand, pick one of six styles, a six-second logo sting is drawn live in canvas with an ElevenLabs sound-effect sting; download records the canvas and sound with the browser's MediaRecorder (MP4 in Chrome/Safari, WebM fallback).

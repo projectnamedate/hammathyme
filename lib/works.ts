@@ -518,6 +518,7 @@ const DETAIL_READY_KEYS = new Set([
   "pipelines-tools/creative-skills",
   "pipelines-tools/qc-by-measurement",
   "interactive-playable/sushi-scramble",
+  "interactive-playable/touch-grass",
   "interactive-playable/35mm-projector",
   "interactive-playable/slopocalypse",
   "interactive-playable/car-wash",
