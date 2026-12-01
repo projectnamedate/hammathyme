@@ -167,6 +167,11 @@ with the <skill> skill by <author>").
   stale `.next/dev/types/validator.ts` imports of the deleted file even
   though `npm run build` passes. Delete `.next/dev/types` and rerun
   (found 2026-11-21 retiring the storyboard API).
+- A new detail piece needs its key in `DETAIL_READY_KEYS` (`lib/works.ts`) or its page is never
+  prerendered; a same-named folder in `public/` then answers the route with the raw build (found
+  2026-11-30 shipping touch grass).
+- Embedded games load on a click behind a poster (`components/games/touch-grass/TouchGrassFrame.tsx`):
+  an eager game iframe cost touch grass its page-speed score (67, TBT 810 ms; 95 with the poster).
 - Global element resets in `app/globals.css` (`button`, `a`, …) go inside
   `@layer base`. Unlayered CSS beats every Tailwind v4 utility, so a bare
   `button { background: none; border: 0 }` silently strips buttons' own
