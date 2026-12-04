@@ -172,6 +172,11 @@ with the <skill> skill by <author>").
   2026-11-30 shipping touch grass).
 - Embedded games load on a click behind a poster (`components/games/touch-grass/TouchGrassFrame.tsx`):
   an eager game iframe cost touch grass its page-speed score (67, TBT 810 ms; 95 with the poster).
+- Never branch a component's markup on `useReducedMotion()`: React hydrates the
+  client branch over the server's inline styles without patching them, and the
+  hero logo stayed hidden on phones with Reduce Motion (fixed 2026-12-04). Use
+  CSS keyframes under `prefers-reduced-motion: no-preference`, or keep one tree
+  and only switch `initial`.
 - Global element resets in `app/globals.css` (`button`, `a`, …) go inside
   `@layer base`. Unlayered CSS beats every Tailwind v4 utility, so a bare
   `button { background: none; border: 0 }` silently strips buttons' own
