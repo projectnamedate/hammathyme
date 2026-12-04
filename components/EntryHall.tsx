@@ -1,36 +1,23 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { HeroWordmark } from "@/components/HeroWordmark";
 import { ViewLink } from "@/components/ViewLink";
 
-const CINEMA = [0.65, 0, 0.35, 1] as const;
-
 export function EntryHall() {
-  const reduce = useReducedMotion();
   return (
     <main className="relative flex h-[100svh] w-screen items-center justify-center overflow-hidden">
       <h1 className="sr-only">hammer creative technologist</h1>
       <div className="flex flex-col items-center gap-10">
         <HeroWordmark ariaLabel="hammer · creative technologist" baseDelay={0.55} />
 
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.5, ease: CINEMA }}
-          className="flex flex-col items-center gap-3"
-        >
+        <div className="hero-fade-up flex flex-col items-center gap-3" style={{ animationDelay: "1.5s" }}>
           <span aria-hidden className="block h-px w-10 bg-[var(--ink-3)]" />
           <span className="font-mono text-[11px] uppercase tracking-[0.32em] text-[var(--ink-2)]">
             creative technologist
           </span>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 2.0, ease: CINEMA }}
-        >
+        <div className="hero-fade-up" style={{ animationDelay: "2s" }}>
           <ViewLink
             href="/work"
             data-cursor="link"
@@ -40,7 +27,7 @@ export function EntryHall() {
             <span className="block h-px w-12 bg-[var(--ink-2)] transition-[width,background] duration-500 group-hover:w-20 group-hover:bg-[var(--cinnamon)]" />
             enter the gallery
           </ViewLink>
-        </motion.div>
+        </div>
       </div>
     </main>
   );

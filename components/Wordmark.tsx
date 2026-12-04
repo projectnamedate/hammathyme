@@ -38,10 +38,12 @@ export function Wordmark({ className, ariaLabel = "hammer · home", size = "md" 
       </span>
       <button
         type="button"
-        className="dot dot-trigger cursor-pointer"
+        className="dot-trigger inline-block cursor-pointer"
         onClick={fireHermes}
         aria-label="open status bar"
-      />
+      >
+        <span className="dot" aria-hidden />
+      </button>
     </span>
   );
 }
