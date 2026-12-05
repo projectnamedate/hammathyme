@@ -437,7 +437,7 @@ function SlopocalypseDetail({ transitionName }: { transitionName: string }) {
 const BIO_BAY_FACTS = [
   ["what to do", "walk the wet sand and each step lights up · stir the water · wade into the fish and they scatter · wait for the rain and the shooting stars · wade out far enough to slip under the surface"],
   ["controls", "wasd or arrows walk · right-drag or q and e look · left-drag stirs · m or the sound button mutes · phone: drag lower left to walk, one finger stirs, two fingers look, or tilt to look · postcard saves the view"],
-  ["built with", "unity 6.3 web · hand-written shaders · every sound synthesized live in the browser"],
+  ["built with", "unity 6.3 web · hand-written shaders"],
   ["life", "jellyfish modelled in blender · fish and the ray animated in code"],
 ];
 
@@ -474,7 +474,7 @@ function BioBayDetail({ transitionName }: { transitionName: string }) {
 const PORTAL_WORLDS_FACTS = [
   ["what to do", "walk the castle hall · walk up to the bubble by the fireplace and step through into a forest · find the next bubble to the hall at night · the mirror there brings you home"],
   ["controls", "click to look and hear · wasd or arrows walk · mouse looks · phone: drag to look, two fingers to walk"],
-  ["built with", "three.js and spark 2.4 · three world labs marble worlds · the bubble drawn in a shader · sound synthesized in code"],
+  ["built with", "three.js and spark 2.4 · three world labs marble worlds · the bubble drawn in a shader"],
 ];
 
 function PortalWorldsDetail({ transitionName }: { transitionName: string }) {
@@ -1738,7 +1738,6 @@ function ChromeHammerDetail({ transitionName }: { transitionName: string }) {
           <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-[var(--ink-4)] pt-4">
             {[
               ["built with", "three.js · one raymarched shader"],
-              ["sound", "synthesized in code"],
               ["format", "6s seamless loop · 1080x1080 · 30fps · h264/aac"],
             ].map(([label, value]) => (
               <div key={label}>
